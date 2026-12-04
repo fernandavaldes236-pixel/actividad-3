@@ -1,0 +1,1 @@
+Abre index.html para recorrer la Actividad 3 completa. Los cinco ejercicios GP-JS-01 a GP-JS-05 están integrados en una sola página. Los estilos CSS se mantienen separados por sección dentro del documento y los scripts están aislados para evitar conflictos entre ejercicios. Los recursos están en recursos/.

@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad 3 - Página unificada</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#eee8f5;font-family:Arial,sans-serif;color:#241735}
+.menu-unificado{max-width:1250px;margin:0 auto 24px;padding:22px;border-radius:16px;background:#230f3c;color:#fff}
+.menu-unificado h1{margin:0 0 10px;color:#ffd700}
+.menu-unificado p{margin:0 0 16px}
+.menu-unificado nav{display:flex;flex-wrap:wrap;gap:9px}
+.menu-unificado nav a{display:inline-block;padding:9px 13px;border-radius:20px;background:#d81b60;color:white;text-decoration:none;font-weight:bold}
+.pagina{max-width:1250px;margin:0 auto 28px;padding:18px;border-radius:16px;background:white;box-shadow:0 5px 18px #0002;overflow:hidden}
+.separador-seccion{padding:8px 4px 14px;margin-bottom:16px;border-bottom:2px solid #d7c7e8}
+.separador-seccion span{font-size:12px;font-weight:bold;letter-spacing:1px;color:#8e24aa}
+.separador-seccion h2{margin:5px 0 0}
+.pagina img,.pagina video{max-width:100%}
+.seccion-1{
+            background-color: #1e0b36;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+.seccion-1 .caja{
+            background-color: #36175c;
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+.seccion-1 h1{ color: #ffd700; }
+.seccion-1 code{
+            background-color: #18092b;
+            color: #ff80ab;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+.seccion-2{
+    --morado-oscuro: #18092b;
+    --morado-card: rgba(54, 23, 92, 0.92);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+.seccion-2 *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.seccion-2{
+    background-image: linear-gradient(rgba(20, 10, 35, 0.65), rgba(20, 10, 35, 0.75)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+.seccion-2 .encabezado, .seccion-2 .pie{
+    background-color: rgba(24, 9, 43, 0.92);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+.seccion-2 .encabezado h1{
+    color: var(--dorado);
+    margin-bottom: 8px;
+}
+.seccion-2 #mensaje-estado{
+    color: #f8bbd0;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+.seccion-2 .controles-dom{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.seccion-2 button{
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--blanco);
+}
+.seccion-2 .btn-accion{ background-color: var(--fucsia); }
+.seccion-2 .btn-secundario{ background-color: #6a1b9a; }
+.seccion-2 .btn-peligro{ background-color: #b71c1c; }
+.seccion-2 .btn-eliminar-card{
+    background-color: #c62828;
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+.seccion-2 button:hover{
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+.seccion-2 .grid-dom{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+}
+.seccion-2 .tarjeta-dom{
+    background-color: var(--morado-card);
+    border: 2px solid #ba68c8;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.seccion-2 /* Clase dinámica alternada con classList.toggle() */
+.tarjeta-dom.modo-dorado{
+    background-color: #4a148c;
+    border: 3px solid var(--dorado);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+}
+.seccion-2 .tarjeta-dom img{
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+    border-bottom: 2px solid var(--dorado);
+    margin-bottom: 10px;
+}
+.seccion-2 .tarjeta-dom h3{
+    color: var(--dorado);
+    margin-bottom: 5px;
+}
+.seccion-3{
+    --morado-oscuro: #18092b;
+    --morado-panel: rgba(36, 14, 64, 0.92);
+    --morado-item: rgba(65, 25, 110, 0.9);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --verde-ok: #00e676;
+    --rojo-error: #ff5252;
+    --blanco: #ffffff;
+}
+.seccion-3 *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.seccion-3{
+    background-image: linear-gradient(rgba(20, 10, 35, 0.65), rgba(20, 10, 35, 0.75)), url("recursos/cenicienta1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+.seccion-3 .encabezado, .seccion-3 .pie{
+    background-color: var(--morado-panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+.seccion-3 .encabezado h1{
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+.seccion-3 .contenedor-principal{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+}
+.seccion-3 .panel-formulario, .seccion-3 .panel-lista{
+    background-color: var(--morado-panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 22px;
+}
+.seccion-3 h2{
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+.seccion-3 .campo{
+    margin-bottom: 14px;
+}
+.seccion-3 .campo label{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.seccion-3 .campo input, .seccion-3 .campo select{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ba68c8;
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    font-size: 1rem;
+}
+.seccion-3 .campo input.invalido{ border-color: var(--rojo-error); }
+.seccion-3 .campo input.valido{ border-color: var(--verde-ok); }
+.seccion-3 .mensaje-error{
+    color: var(--rojo-error);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+}
+.seccion-3 .subtotal-box{
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px dashed var(--dorado);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--dorado);
+    margin-bottom: 12px;
+}
+.seccion-3 .alerta{
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    display: none;
+}
+.seccion-3 .alerta.error{
+    display: block;
+    background-color: rgba(255, 82, 82, 0.2);
+    border: 1px solid var(--rojo-error);
+    color: var(--rojo-error);
+}
+.seccion-3 .alerta.exito{
+    display: block;
+    background-color: rgba(0, 230, 118, 0.2);
+    border: 1px solid var(--verde-ok);
+    color: var(--verde-ok);
+}
+.seccion-3 .btn-agregar{
+    width: 100%;
+    background-color: var(--fucsia);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.seccion-3 .btn-agregar:hover{
+    background-color: var(--dorado);
+    color: var(--morado-oscuro);
+}
+.seccion-3 .cabecera-lista{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--dorado);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.seccion-3 .total-badge{
+    background-color: var(--dorado);
+    color: var(--morado-oscuro);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+.seccion-3 .lista-dinamica{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.seccion-3 .item-pedido{
+    background-color: var(--morado-item);
+    border: 1px solid #ba68c8;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.seccion-3 .item-pedido.completado{
+    opacity: 0.65;
+    text-decoration: line-through;
+    border-color: var(--verde-ok);
+}
+.seccion-3 .acciones-item{
+    display: flex;
+    gap: 6px;
+}
+.seccion-3 .btn-mini{
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--blanco);
+}
+.seccion-3 .btn-listo{ background-color: #2e7d32; }
+.seccion-3 .btn-borrar{ background-color: #c62828; }
+.seccion-4{
+    --morado-oscuro: #18092b;
+    --morado-panel: rgba(36, 14, 64, 0.92);
+    --morado-card: rgba(65, 25, 110, 0.92);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+.seccion-4 *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.seccion-4{
+    background-image: linear-gradient(rgba(20, 10, 35, 0.65), rgba(20, 10, 35, 0.78)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+.seccion-4 .encabezado, .seccion-4 .pie{
+    background-color: var(--morado-panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+.seccion-4 .encabezado h1{
+    color: var(--dorado);
+    margin-bottom: 8px;
+}
+.seccion-4 code{
+    background-color: var(--morado-oscuro);
+    color: #ff80ab;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.seccion-4 .controles-api{
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.seccion-4 button{
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--blanco);
+    font-size: 0.95rem;
+}
+.seccion-4 .btn-primario{ background-color: var(--fucsia); }
+.seccion-4 .btn-error{ background-color: #6a1b9a; }
+.seccion-4 button:hover{
+    background-color: var(--dorado);
+    color: var(--morado-oscuro);
+}
+.seccion-4 .contenedor-principal{
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+}
+.seccion-4 .estado-box{
+    background-color: var(--morado-panel);
+    border: 2px dashed var(--dorado);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--dorado);
+    margin-bottom: 20px;
+}
+.seccion-4 .estado-box.cargando{
+    border-color: #40c4ff;
+    color: #40c4ff;
+}
+.seccion-4 .estado-box.error{
+    border-color: #ff5252;
+    color: #ff5252;
+    background-color: rgba(183, 28, 28, 0.25);
+}
+.seccion-4 .grid-api{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+.seccion-4 .card-api{
+    background-color: var(--morado-card);
+    border: 2px solid #ba68c8;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+.seccion-4 .card-api:hover{
+    transform: translateY(-4px);
+    border-color: var(--dorado);
+}
+.seccion-4 .card-api img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--dorado);
+    background-color: #2a0e4a;
+}
+.seccion-4 .card-cuerpo{
+    padding: 15px;
+    text-align: center;
+}
+.seccion-4 .card-cuerpo h3{
+    color: var(--dorado);
+    margin-bottom: 8px;
+}
+.seccion-4 .card-cuerpo p{
+    font-size: 0.9rem;
+    color: #f3e5f5;
+}
+.seccion-5{
+    --bg-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.92);
+    --tarjeta: rgba(65, 25, 110, 0.94);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+    --suave: #e1bee7;
+}
+.seccion-5 *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.seccion-5{
+    background-image: linear-gradient(rgba(20, 10, 35, 0.72), rgba(20, 10, 35, 0.85)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.seccion-5 .contenedor{
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+.seccion-5 main{
+    flex: 1;
+    padding: 1.5rem 0;
+}
+.seccion-5 /* Cabecera */
+.navbar{
+    background-color: rgba(24, 9, 43, 0.95);
+    border-bottom: 2px solid var(--dorado);
+    padding: 1.2rem 0;
+}
+.seccion-5 .nav-flex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.seccion-5 .navbar h1{
+    color: var(--dorado);
+    font-size: 1.6rem;
+}
+.seccion-5 .navbar p{
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+.seccion-5 .contador-favoritos{
+    background-color: var(--fucsia);
+    border: 2px solid var(--dorado);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-weight: bold;
+}
+.seccion-5 /* Panel de búsqueda */
+.panel-busqueda{
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.seccion-5 .form-grid{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.seccion-5 .grupo-input label{
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--dorado);
+}
+.seccion-5 .grupo-input input{
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #ba68c8;
+    background-color: var(--bg-oscuro);
+    color: var(--blanco);
+    font-size: 1rem;
+}
+.seccion-5 .grupo-botones{
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.seccion-5 button{
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease;
+}
+.seccion-5 button:hover{
+    transform: scale(1.03);
+}
+.seccion-5 .btn-primario{ background-color: var(--fucsia); color: var(--blanco); }
+.seccion-5 .btn-secundario{ background-color: #6a1b9a; color: var(--blanco); }
+.seccion-5 .btn-dorado{ background-color: var(--dorado); color: var(--bg-oscuro); }
+.seccion-5 /* Estados */
+.estado-info{
+    background-color: var(--panel);
+    border: 1px dashed var(--dorado);
+    border-radius: 10px;
+    padding: 0.9rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--dorado);
+    margin-bottom: 1.5rem;
+}
+.seccion-5 .estado-info.cargando{
+    border-color: #40c4ff;
+    color: #40c4ff;
+}
+.seccion-5 .estado-info.error{
+    border-color: #ff5252;
+    color: #ff5252;
+    background-color: rgba(183, 28, 28, 0.25);
+}
+.seccion-5 /* Cuadrícula de resultados */
+.grid-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+}
+.seccion-5 .card{
+    background-color: var(--tarjeta);
+    border: 2px solid #ba68c8;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.seccion-5 .card.es-favorito{
+    border: 2px solid var(--dorado);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.45);
+}
+.seccion-5 .card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--dorado);
+    background-color: #240c40;
+}
+.seccion-5 .card-.seccion-5{
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    text-align: center;
+}
+.seccion-5 .card-.seccion-5 h2{
+    color: var(--dorado);
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+}
+.seccion-5 .card-.seccion-5 p{
+    font-size: 0.9rem;
+    color: var(--suave);
+    margin-bottom: 1rem;
+}
+.seccion-5 .btn-fav{
+    width: 100%;
+    background-color: #4a148c;
+    color: var(--blanco);
+}
+.seccion-5 .btn-fav.activo{
+    background-color: var(--dorado);
+    color: var(--bg-oscuro);
+}
+.seccion-5 .pie{
+    background-color: rgba(24, 9, 43, 0.95);
+    border-top: 2px solid var(--dorado);
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+@media (min-width: 768px){.seccion-5 .form-grid{
+        flex-direction: row;
+        align-items: flex-end;
+    }
+.seccion-5 .grupo-input{
+        flex: 1;
+    }}
+</style></head><body>
+<header class="menu-unificado">
+<h1>Actividad 3 – JavaScript</h1>
+<p>Los ejercicios GP-JS-01 al GP-JS-05 están reunidos en una sola página.</p>
+<nav>
+<a href="#actividad-1">GP-JS-01</a>
+<a href="#actividad-2">GP-JS-02</a>
+<a href="#actividad-3">GP-JS-03</a>
+<a href="#actividad-4">GP-JS-04</a>
+<a href="#actividad-5">GP-JS-05</a>
+</nav></header><main>
+<section class="pagina seccion-1" id="actividad-1"><div class="separador-seccion"><span>GP-JS-01</span><h2>GP-JS-01 - Fundamentos de JavaScript | Hilos Encantados</h2></div>
+
+<div class="caja">
+<h1>Hilos Encantados - Lógica en JavaScript</h1>
+<p>Esta página ejecuta el archivo <code>script.js</code> con variables, condicionales, bucles y funciones flecha.</p>
+<p><strong>¿Cómo ver los resultados?</strong> Presiona la tecla <code>F12</code> (o clic derecho &gt; <em>Inspeccionar</em>) y abre la pestaña <strong>Consola (Console)</strong>.</p>
+</div>
+
+
+ Vinculación del archivo JavaScript externo 
+
+
+
+</section>
+<section class="pagina seccion-2" id="actividad-2"><div class="separador-seccion"><span>GP-JS-02</span><h2>GP-JS-02 - Manipulación del DOM | Hilos Encantados</h2></div>
+
+<header class="encabezado">
+<h1>Hilos Encantados: Catálogo Dinámico (DOM)</h1>
+<p id="mensaje-estado">Haz clic en los botones para crear, resaltar o eliminar tarjetas del DOM.</p>
+<div class="controles-dom">
+<button class="btn-accion" id="btn-cargar">1. Cargar Catálogo (DocumentFragment)</button>
+<button class="btn-accion" id="btn-agregar">2. Agregar Amigurumi Extra</button>
+<button class="btn-secundario" id="btn-resaltar">3. Alternar Tema Dorado (classList)</button>
+<button class="btn-peligro" id="btn-limpiar">4. Vaciar Galería</button>
+</div>
+</header>
+
+
+<main>
+<!-- Contenedor vacío que será llenado dinámicamente por JavaScript -->
+<section class="grid-dom" id="contenedor-galeria"></section>
+</main>
+
+
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JS-02 (Manipulación del DOM).</p>
+</footer>
+
+
+
+</section>
+<section class="pagina seccion-3" id="actividad-3"><div class="separador-seccion"><span>GP-JS-03</span><h2>GP-JS-03 - Manejo de Eventos | Hilos Encantados</h2></div>
+
+<header class="encabezado">
+<h1>Hilos Encantados: Lista Interactiva de Pedidos</h1>
+<p>Registra tus amigurumis deseados con validación en tiempo real y cálculo automático.</p>
+</header>
+
+
+<main class="contenedor-principal">
+<!-- Panel izquierdo: Formulario con eventos input, change y submit -->
+<section class="panel-formulario">
+<h2>Agregar Amigurumi al Pedido</h2>
+<form id="form-pedido" novalidate="">
+<div class="campo">
+<label for="nombre-cliente">Nombre del cliente (mín. 3 letras):</label>
+<input id="nombre-cliente" placeholder="Ej. Luisa Gañan" type="text"/>
+<small class="mensaje-error" id="error-cliente"></small>
+</div>
+<div class="campo">
+<label for="select-personaje">Personaje o Dúo:</label>
+<select id="select-personaje">
+<option data-precio="0" value="">-- Selecciona un amigurumi --</option>
+<option data-precio="95000" value="Princesa Mulán + Mushu">Princesa Mulán + Mushu ($95.000)</option>
+<option data-precio="65000" value="Maléfica Edición Villana">Maléfica Edición Villana ($65.000)</option>
+<option data-precio="90000" value="Rapunzel + Pascal">Rapunzel + Pascal ($90.000)</option>
+<option data-precio="55000" value="Princesa Ariel">Princesa Ariel ($55.000)</option>
+<option data-precio="58000" value="Moana Aventurera">Moana Aventurera ($58.000)</option>
+</select>
+</div>
+<div class="campo">
+<label for="cantidad">Cantidad:</label>
+<input id="cantidad" max="10" min="1" type="number" value="1"/>
+</div>
+<!-- Vista previa dinámica del subtotal (evento change/input) -->
+<p class="subtotal-box" id="vista-subtotal">Subtotal estimado: $0 COP</p>
+<div class="alerta" id="alerta-formulario" role="alert"></div>
+<button class="btn-agregar" type="submit">Agregar a la Lista</button>
+</form>
+</section>
+<!-- Panel derecho: Lista dinámica actualizada por eventos -->
+<section class="panel-lista">
+<div class="cabecera-lista">
+<h2>Resumen de Pedidos (<span id="contador-items">0</span>)</h2>
+<span class="total-badge" id="total-general">Total: $0 COP</span>
+</div>
+<ul class="lista-dinamica" id="lista-pedidos">
+<li class="vacio">Aún no hay amigurumis en la lista. ¡Agrega el primero!</li>
+</ul>
+</section>
+</main>
+
+
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JS-03 (Eventos e Interactividad).</p>
+</footer>
+
+
+
+</section>
+<section class="pagina seccion-4" id="actividad-4"><div class="separador-seccion"><span>GP-JS-04</span><h2>GP-JS-04 - Consumo de API con Fetch | Hilos Encantados</h2></div>
+
+<header class="encabezado">
+<h1>Hilos Encantados: Inspiración desde API Disney</h1>
+<p>Consumo asíncrono de datos reales en formato JSON mediante <code>fetch()</code> y <code>async/await</code>.</p>
+<div class="controles-api">
+<button class="btn-primario" id="btn-cargar-api">Cargar Personajes de la API</button>
+<button class="btn-error" id="btn-simular-error">Probar Manejo de Error (try/catch)</button>
+</div>
+</header>
+
+
+<main class="contenedor-principal">
+<!-- Indicador visual de estado (Cargando / Éxito / Error) -->
+<div aria-live="polite" class="estado-box" id="estado-peticion" role="status">
+            Presiona "Cargar Personajes de la API" para consultar el servicio web.
+        </div>
+<!-- Contenedor donde se renderizarán las tarjetas JSON -->
+<section class="grid-api" id="grid-personajes"></section>
+</main>
+
+
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JS-04 (Ajax / Fetch API).</p>
+</footer>
+
+
+
+</section>
+<section class="pagina seccion-5" id="actividad-5"><div class="separador-seccion"><span>GP-JS-05</span><h2>GP-JS-05 - Buscador Integrador | Hilos Encantados</h2></div>
+
+<header class="navbar">
+<div class="contenedor nav-flex">
+<div>
+<h1>Hilos Encantados: Explorador de Personajes</h1>
+<p>Busca inspiración en la API pública de Disney y guarda tus favoritos para tejer.</p>
+</div>
+<div class="contador-favoritos">
+                Favoritos para tejer: <span id="total-favoritos">0</span>
+</div>
+</div>
+</header>
+
+
+<main class="contenedor">
+<!-- Barra de búsqueda y filtros (Eventos input y click) -->
+<section class="panel-busqueda">
+<form class="form-grid" id="form-busqueda">
+<div class="grupo-input">
+<label for="input-buscar">Buscar personaje (en inglés, ej. Mulan, Mushu, Maleficent, Ariel):</label>
+<input id="input-buscar" placeholder="Escribe un nombre y presiona Buscar..." type="search"/>
+</div>
+<div class="grupo-botones">
+<button class="btn-primario" type="submit">Buscar en API</button>
+<button class="btn-secundario" id="btn-todos" type="button">Ver Iniciales</button>
+<button class="btn-dorado" id="btn-ver-favoritos" type="button">Mis Favoritos</button>
+</div>
+</form>
+</section>
+<!-- Indicador de estado (Carga / Sin resultados / Error) -->
+<div aria-live="polite" class="estado-info" id="banner-estado" role="status">
+            Iniciando aplicación...
+        </div>
+<!-- Cuadrícula dinámica de resultados -->
+<section aria-label="Resultados de personajes" class="grid-cards" id="grid-resultados"></section>
+</main>
+
+
+<footer class="pie">
+<div class="contenedor">
+<p>© 2026 - Hilos Encantados | Mini-Aplicación Integradora GP-JS-05 (SENA).</p>
+</div>
+</footer>
+
+
+
+</section>
+</main>
+<script>
+
+// Código original de GP-JS-01, aislado para convivir con los demás ejercicios.
+(() => {
+    const raiz = document.querySelector(".seccion-1");
+    if (!raiz) return;
+// 1. Declaración de constantes (const) y variables (let) - evitando 'var'
+const NOMBRE_TIENDA = "Hilos Encantados Amigurumis";
+const PORCENTAJE_DESCUENTO = 0.15; // 15% de descuento por compras grandes
+let clienteActual = "Luisa Gañan";
+
+console.log("=== BIENVENIDO A " + NOMBRE_TIENDA.toUpperCase() + " ===");
+console.log("Cliente en sesión:", clienteActual);
+
+// 2. Arreglo (Array) de objetos con los amigurumis del catálogo
+const catalogoAmigurumis = [
+    { nombre: "Princesa Mulán", precio: 55000, stock: 4 },
+    { nombre: "Dragón Mushu", precio: 45000, stock: 6 },
+    { nombre: "Maléfica", precio: 65000, stock: 2 },
+    { nombre: "Rapunzel y Pascal", precio: 90000, stock: 3 },
+    { nombre: "Princesa Ariel", precio: 50000, stock: 0 }
+];
+
+// 3. Función tradicional con estructura condicional (if / else)
+function verificarDisponibilidad(producto) {
+    if (producto.stock > 0) {
+        return `Disponible (${producto.stock} unidades)`;
+    } else {
+        return "Agotado temporalmente";
+    }
+}
+
+// 4. Bucle (for) para recorrer e imprimir todo el catálogo
+console.log("\n--- LISTADO DE AMIGURUMIS ---");
+for (let i = 0; i < catalogoAmigurumis.length; i++) {
+    let item = catalogoAmigurumis[i];
+    let estado = verificarDisponibilidad(item);
+    console.log(`${i + 1}. ${item.nombre} - $${item.precio} COP | Estado: ${estado}`);
+}
+
+// 5. Función Flecha (Arrow Function) para calcular el total de un pedido con descuento
+const calcularTotalPedido = (precioUnitario, cantidad) => {
+    let subtotal = precioUnitario * cantidad;
+    let totalFinal = subtotal;
+
+    // Condicional: si compra 3 o más amigurumis, aplica el 15% de descuento
+    if (cantidad >= 3) {
+        let ahorro = subtotal * PORCENTAJE_DESCUENTO;
+        totalFinal = subtotal - ahorro;
+        console.log(`\n¡Descuento aplicado! Ahorraste $${ahorro} COP por llevar ${cantidad} unidades.`);
+    } else {
+        console.log(`\nCompra estándar de ${cantidad} unidad(es) sin descuento adicional.`);
+    }
+
+    return totalFinal;
+};
+
+// 6. Prueba de ejecución de la función flecha
+let cantidadComprada = 3;
+let precioMushu = catalogoAmigurumis[1].precio;
+let valorPagar = calcularTotalPedido(precioMushu, cantidadComprada);
+
+console.log(`Total a pagar por ${cantidadComprada} Dragones Mushu: $${valorPagar} COP`);
+})();
+
+
+// Código original de GP-JS-02, aislado para convivir con los demás ejercicios.
+(() => {
+    const raiz = document.querySelector(".seccion-2");
+    if (!raiz) return;
+// 1. Selección de elementos del DOM con querySelector()
+const contenedorGaleria = raiz.querySelector("#contenedor-galeria");
+const mensajeEstado = raiz.querySelector("#mensaje-estado");
+const btnCargar = raiz.querySelector("#btn-cargar");
+const btnAgregar = raiz.querySelector("#btn-agregar");
+const btnResaltar = raiz.querySelector("#btn-resaltar");
+const btnLimpiar = raiz.querySelector("#btn-limpiar");
+
+// Datos iniciales de los amigurumis
+const amigurumisIniciales = [
+    { nombre: "Princesa Mulán", precio: "$55.000", imagen: "recursos/mulan1.jpeg" },
+    { nombre: "Dragón Mushu", precio: "$45.000", imagen: "recursos/mushu1.jpeg" },
+    { nombre: "Maléfica", precio: "$65.000", imagen: "recursos/malefica1.jpeg" },
+    { nombre: "Princesa Rapunzel", precio: "$60.000", imagen: "recursos/rapuncel1.jpeg" }
+];
+
+// Función auxiliar para construir una tarjeta usando createElement()
+function crearTarjetaDOM(item) {
+    const articulo = document.createElement("article");
+    articulo.classList.add("tarjeta-dom");
+
+    const img = document.createElement("img");
+    img.src = item.imagen;
+    img.alt = `Amigurumi de ${item.nombre}`;
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = item.nombre;
+
+    const precio = document.createElement("p");
+    precio.textContent = `Precio: ${item.precio} COP`;
+
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar tarjeta";
+    btnEliminar.classList.add("btn-eliminar-card");
+
+    // Eliminar este nodo específico del DOM al hacer clic
+    btnEliminar.addEventListener("click", () => {
+        articulo.remove();
+        actualizarMensaje(`Se eliminó "${item.nombre}" de la galería.`);
+    });
+
+    articulo.append(img, titulo, precio, btnEliminar);
+    return articulo;
+}
+
+// Modificar texto con textContent y clases con classList
+function actualizarMensaje(texto) {
+    mensajeEstado.textContent = texto;
+}
+
+// 2. Insertar múltiples elementos eficientemente usando DocumentFragment
+btnCargar.addEventListener("click", () => {
+    contenedorGaleria.innerHTML = ""; // Limpia antes de cargar
+    const fragmento = document.createDocumentFragment();
+
+    amigurumisIniciales.forEach((personaje) => {
+        const tarjeta = crearTarjetaDOM(personaje);
+        fragmento.appendChild(tarjeta);
+    });
+
+    contenedorGaleria.appendChild(fragmento);
+    actualizarMensaje("Catálogo inicial cargado usando DocumentFragment.");
+});
+
+// 3. Crear y agregar un nuevo elemento individual con appendChild()
+btnAgregar.addEventListener("click", () => {
+    const nuevoPersonaje = {
+        nombre: "Princesa Ariel (Edición Extra)",
+        precio: "$58.000",
+        imagen: "recursos/ariel1.jpeg"
+    };
+    const nuevaTarjeta = crearTarjetaDOM(nuevoPersonaje);
+    contenedorGaleria.appendChild(nuevaTarjeta);
+    actualizarMensaje("Se agregó una nueva tarjeta al final del DOM.");
+});
+
+// 4. Seleccionar varios elementos con querySelectorAll() y usar classList.toggle()
+btnResaltar.addEventListener("click", () => {
+    const todasLasTarjetas = raiz.querySelectorAll(".tarjeta-dom");
+    if (todasLasTarjetas.length === 0) {
+        actualizarMensaje("Primero carga el catálogo para aplicar el resaltado.");
+        return;
+    }
+    todasLasTarjetas.forEach((tarjeta) => {
+        tarjeta.classList.toggle("modo-dorado");
+    });
+    actualizarMensaje("Se alternó la clase 'modo-dorado' en todas las tarjetas.");
+});
+
+// 5. Vaciar todo el contenedor
+btnLimpiar.addEventListener("click", () => {
+    contenedorGaleria.innerHTML = "";
+    actualizarMensaje("Galería vaciada por completo.");
+});
+})();
+
+
+// Código original de GP-JS-03, aislado para convivir con los demás ejercicios.
+(() => {
+    const raiz = document.querySelector(".seccion-3");
+    if (!raiz) return;
+const formPedido = raiz.querySelector("#form-pedido");
+const inputCliente = raiz.querySelector("#nombre-cliente");
+const errorCliente = raiz.querySelector("#error-cliente");
+const selectPersonaje = raiz.querySelector("#select-personaje");
+const inputCantidad = raiz.querySelector("#cantidad");
+const vistaSubtotal = raiz.querySelector("#vista-subtotal");
+const alertaFormulario = raiz.querySelector("#alerta-formulario");
+const listaPedidos = raiz.querySelector("#lista-pedidos");
+const contadorItems = raiz.querySelector("#contador-items");
+const totalGeneral = raiz.querySelector("#total-general");
+
+let pedidos = [];
+
+// 1. Evento 'input': Validación en tiempo real mientras escribe el usuario
+inputCliente.addEventListener("input", () => {
+    const valor = inputCliente.value.trim();
+    if (valor.length > 0 && valor.length < 3) {
+        errorCliente.textContent = "El nombre debe tener al menos 3 caracteres.";
+        inputCliente.classList.add("invalido");
+        inputCliente.classList.remove("valido");
+    } else if (valor.length >= 3) {
+        errorCliente.textContent = "";
+        inputCliente.classList.remove("invalido");
+        inputCliente.classList.add("valido");
+    } else {
+        errorCliente.textContent = "";
+        inputCliente.classList.remove("invalido", "valido");
+    }
+});
+
+// 2. Eventos 'change' e 'input': Calcular subtotal en vivo al cambiar personaje o cantidad
+function actualizarSubtotalVivo() {
+    const opcionSeleccionada = selectPersonaje.options[selectPersonaje.selectedIndex];
+    const precioUnitario = Number(opcionSeleccionada.dataset.precio) || 0;
+    const cantidad = Number(inputCantidad.value) || 0;
+    const subtotal = precioUnitario * cantidad;
+
+    vistaSubtotal.textContent = `Subtotal estimado: $${subtotal.toLocaleString("es-CO")} COP`;
+}
+
+selectPersonaje.addEventListener("change", actualizarSubtotalVivo);
+inputCantidad.addEventListener("input", actualizarSubtotalVivo);
+
+// Función para mostrar alertas visuales
+function mostrarAlerta(mensaje, tipo) {
+    alertaFormulario.textContent = mensaje;
+    alertaFormulario.className = `alerta ${tipo}`;
+}
+
+// 3. Renderizar la lista dinámica y actualizar totales
+function renderizarPedidos() {
+    listaPedidos.innerHTML = "";
+
+    if (pedidos.length === 0) {
+        listaPedidos.innerHTML = `<li class="vacio">Aún no hay amigurumis en la lista. ¡Agrega el primero!</li>`;
+        contadorItems.textContent = "0";
+        totalGeneral.textContent = "Total: $0 COP";
+        return;
+    }
+
+    let sumaTotal = 0;
+
+    pedidos.forEach((pedido, indice) => {
+        sumaTotal += pedido.subtotal;
+
+        const li = document.createElement("li");
+        li.classList.add("item-pedido");
+        if (pedido.tejido) li.classList.add("completado");
+
+        const info = document.createElement("div");
+        info.innerHTML = `<strong>${pedido.cantidad}x ${pedido.personaje}</strong><br>
+                          <small>Cliente: ${pedido.cliente} | $${pedido.subtotal.toLocaleString("es-CO")} COP</small>`;
+
+        const acciones = document.createElement("div");
+        acciones.classList.add("acciones-item");
+
+        // Evento 'click' para marcar como tejido/listo
+        const btnMarcar = document.createElement("button");
+        btnMarcar.textContent = pedido.tejido ? "Desmarcar" : "Listo";
+        btnMarcar.classList.add("btn-mini", "btn-listo");
+        btnMarcar.addEventListener("click", () => {
+            pedidos[indice].tejido = !pedidos[indice].tejido;
+            renderizarPedidos();
+        });
+
+        // Evento 'click' para eliminar el pedido
+        const btnEliminar = document.createElement("button");
+        btnEliminar.textContent = "Eliminar";
+        btnEliminar.classList.add("btn-mini", "btn-borrar");
+        btnEliminar.addEventListener("click", () => {
+            pedidos.splice(indice, 1);
+            renderizarPedidos();
+            mostrarAlerta("Pedido eliminado de la lista.", "error");
+        });
+
+        acciones.append(btnMarcar, btnEliminar);
+        li.append(info, acciones);
+        listaPedidos.appendChild(li);
+    });
+
+    contadorItems.textContent = pedidos.length;
+    totalGeneral.textContent = `Total: $${sumaTotal.toLocaleString("es-CO")} COP`;
+}
+
+// 4. Evento 'submit' con event.preventDefault() y validación completa
+formPedido.addEventListener("submit", (event) => {
+    event.preventDefault(); // Evita que la página se recargue
+
+    const cliente = inputCliente.value.trim();
+    const personaje = selectPersonaje.value;
+    const opcionSeleccionada = selectPersonaje.options[selectPersonaje.selectedIndex];
+    const precioUnitario = Number(opcionSeleccionada.dataset.precio) || 0;
+    const cantidad = Number(inputCantidad.value);
+
+    // Validaciones
+    if (cliente.length < 3) {
+        mostrarAlerta("Por favor ingresa un nombre válido (mínimo 3 letras).", "error");
+        inputCliente.focus();
+        return;
+    }
+
+    if (personaje === "") {
+        mostrarAlerta("Debes seleccionar un personaje del catálogo.", "error");
+        selectPersonaje.focus();
+        return;
+    }
+
+    if (cantidad < 1 || cantidad > 10) {
+        mostrarAlerta("La cantidad debe estar entre 1 y 10 unidades.", "error");
+        inputCantidad.focus();
+        return;
+    }
+
+    // Agregar al arreglo y actualizar el DOM
+    pedidos.push({
+        cliente,
+        personaje,
+        cantidad,
+        subtotal: precioUnitario * cantidad,
+        tejido: false
+    });
+
+    renderizarPedidos();
+    mostrarAlerta(`¡"${personaje}" agregado al pedido de ${cliente}!`, "exito");
+
+    // Reiniciar selección
+    selectPersonaje.value = "";
+    inputCantidad.value = 1;
+    actualizarSubtotalVivo();
+});
+})();
+
+
+// Código original de GP-JS-04, aislado para convivir con los demás ejercicios.
+(() => {
+    const raiz = document.querySelector(".seccion-4");
+    if (!raiz) return;
+const btnCargarApi = raiz.querySelector("#btn-cargar-api");
+const btnSimularError = raiz.querySelector("#btn-simular-error");
+const estadoPeticion = raiz.querySelector("#estado-peticion");
+const gridPersonajes = raiz.querySelector("#grid-personajes");
+
+// URL de la API pública de Disney (devuelve personajes en formato JSON)
+const URL_API_DISNEY = "https://api.disneyapi.dev/character?pageSize=12";
+
+// Función asíncrona con async/await y manejo de errores try/catch
+async function obtenerPersonajes(url) {
+    // 1. Mostrar estado de carga antes de la petición
+    estadoPeticion.textContent = "Cargando personajes desde el servidor externo... Por favor espera.";
+    estadoPeticion.className = "estado-box cargando";
+    gridPersonajes.innerHTML = "";
+
+    try {
+        // 2. Realizar la petición HTTP con Fetch
+        const respuesta = await fetch(url);
+
+        // Verificar si la respuesta HTTP fue exitosa (código 200-299)
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP del servidor: ${respuesta.status}`);
+        }
+
+        // 3. Convertir la respuesta a objeto JSON
+        const datosJson = await respuesta.json();
+        const listaPersonajes = datosJson.data;
+
+        // 4. Actualizar estado y renderizar elementos en el DOM
+        estadoPeticion.textContent = `¡Éxito! Se cargaron ${listaPersonajes.length} personajes en formato JSON desde la API.`;
+        estadoPeticion.className = "estado-box";
+
+        renderizarTarjetas(listaPersonajes);
+
+    } catch (error) {
+        // 5. Capturar fallos de red o URL inválida
+        console.error("Fallo al consumir la API:", error);
+        estadoPeticion.textContent = `No se pudieron obtener los datos: ${error.message}. Verifica tu conexión o la URL.`;
+        estadoPeticion.className = "estado-box error";
+    }
+}
+
+// Función para crear dinámicamente las tarjetas en el DOM
+function renderizarTarjetas(personajes) {
+    const fragmento = document.createDocumentFragment();
+
+    personajes.forEach((personaje) => {
+        const card = document.createElement("article");
+        card.classList.add("card-api");
+
+        // Imagen por defecto si algún personaje de la API no trae foto
+        const urlImagen = personaje.imageUrl || "recursos/mushu1.jpeg";
+        const peliculas = personaje.films && personaje.films.length > 0
+            ? personaje.films.slice(0, 2).join(", ")
+            : "Clásico de colección";
+
+        card.innerHTML = `
+            <img src="${urlImagen}" alt="Personaje ${personaje.name}" loading="lazy">
+            <div class="card-cuerpo">
+                <h3>${personaje.name}</h3>
+                <p><strong>Aparición:</strong> ${peliculas}</p>
+            </div>
+        `;
+
+        fragmento.appendChild(card);
+    });
+
+    gridPersonajes.appendChild(fragmento);
+}
+
+// Eventos de botones
+btnCargarApi.addEventListener("click", () => {
+    obtenerPersonajes(URL_API_DISNEY);
+});
+
+// Botón extra para demostrar que el bloque catch() funciona si falla la API
+btnSimularError.addEventListener("click", () => {
+    obtenerPersonajes("https://api.disneyapi.dev/ruta-inexistente-error");
+});
+})();
+
+
+// Código original de GP-JS-05, aislado para convivir con los demás ejercicios.
+(() => {
+    const raiz = document.querySelector(".seccion-5");
+    if (!raiz) return;
+// =========================================================
+// CONFIGURACIÓN Y ESTADO DE LA APLICACIÓN
+// =========================================================
+const API_BASE = "https://api.disneyapi.dev/character";
+
+const formBusqueda = raiz.querySelector("#form-busqueda");
+const inputBuscar = raiz.querySelector("#input-buscar");
+const btnTodos = raiz.querySelector("#btn-todos");
+const btnVerFavoritos = raiz.querySelector("#btn-ver-favoritos");
+const bannerEstado = raiz.querySelector("#banner-estado");
+const gridResultados = raiz.querySelector("#grid-resultados");
+const totalFavoritosSpan = raiz.querySelector("#total-favoritos");
+
+// Recuperar favoritos guardados en el navegador (localStorage)
+let favoritos = JSON.parse(localStorage.getItem("amigurumis_favoritos")) || [];
+
+// =========================================================
+// 1. GESTIÓN DE ESTADOS VISUALES (Carga, Éxito, Error)
+// =========================================================
+function mostrarEstado(mensaje, tipo = "normal") {
+    bannerEstado.textContent = mensaje;
+    bannerEstado.className = "estado-info";
+    if (tipo === "cargando") bannerEstado.classList.add("cargando");
+    if (tipo === "error") bannerEstado.classList.add("error");
+}
+
+function actualizarContadorFavoritos() {
+    totalFavoritosSpan.textContent = favoritos.length;
+    localStorage.setItem("amigurumis_favoritos", JSON.stringify(favoritos));
+}
+
+// =========================================================
+// 2. CONSUMO ASÍNCRONO DE DATOS CON FETCH Y ASYNC/AWAIT
+// =========================================================
+async function consultarPersonajes(terminoBusqueda = "") {
+    mostrarEstado("Consultando personajes en la API... Por favor espera.", "cargando");
+    gridResultados.innerHTML = "";
+
+    try {
+        const url = terminoBusqueda
+            ? `${API_BASE}?name=${encodeURIComponent(terminoBusqueda)}`
+            : `${API_BASE}?pageSize=12`;
+
+        const respuesta = await fetch(url);
+
+        if (!respuesta.ok) {
+            throw new Error(`Error de conexión (${respuesta.status})`);
+        }
+
+        const json = await respuesta.json();
+        // La API devuelve un arreglo en data (o un objeto único si es coincidencia exacta)
+        const resultados = Array.isArray(json.data) ? json.data : (json.data ? [json.data] : []);
+
+        if (resultados.length === 0) {
+            mostrarEstado(`No se encontraron personajes para "${terminoBusqueda}". Intenta con otro nombre (ej. Mulan, Ariel, Stitch).`, "error");
+            return;
+        }
+
+        mostrarEstado(`Se encontraron ${resultados.length} personaje(s) listos para inspirar tu próximo tejido.`);
+        renderizarPersonajes(resultados);
+
+    } catch (error) {
+        console.error("Error en la petición Fetch:", error);
+        mostrarEstado(`Ocurrió un problema al cargar los datos: ${error.message}`, "error");
+    }
+}
+
+// =========================================================
+// 3. MANIPULACIÓN DEL DOM Y FAVORITOS
+// =========================================================
+function alternarFavorito(personaje) {
+    const existe = favoritos.some((fav) => fav._id === personaje._id);
+
+    if (existe) {
+        favoritos = favoritos.filter((fav) => fav._id !== personaje._id);
+    } else {
+        favoritos.push({
+            _id: personaje._id,
+            name: personaje.name,
+            imageUrl: personaje.imageUrl,
+            films: personaje.films
+        });
+    }
+
+    actualizarContadorFavoritos();
+}
+
+function renderizarPersonajes(lista) {
+    gridResultados.innerHTML = "";
+    const fragmento = document.createDocumentFragment();
+
+    lista.forEach((personaje) => {
+        const esFav = favoritos.some((fav) => fav._id === personaje._id);
+
+        const card = document.createElement("article");
+        card.classList.add("card");
+        if (esFav) card.classList.add("es-favorito");
+
+        const foto = personaje.imageUrl || "recursos/mushu1.jpeg";
+        const pelicula = personaje.films && personaje.films.length > 0
+            ? personaje.films[0]
+            : "Colección Clásica";
+
+        const img = document.createElement("img");
+        img.src = foto;
+        img.alt = `Personaje ${personaje.name}`;
+        img.loading = "lazy";
+
+        const body = document.createElement("div");
+        body.classList.add("card-body");
+
+        const titulo = document.createElement("h2");
+        titulo.textContent = personaje.name;
+
+        const desc = document.createElement("p");
+        desc.textContent = `Película: ${pelicula}`;
+
+        const btnFav = document.createElement("button");
+        btnFav.type = "button";
+        btnFav.classList.add("btn-fav");
+        if (esFav) btnFav.classList.add("activo");
+        btnFav.textContent = esFav ? "Quitar de Favoritos" : "Guardar para Tejer";
+
+        btnFav.addEventListener("click", () => {
+            alternarFavorito(personaje);
+            card.classList.toggle("es-favorito");
+            btnFav.classList.toggle("activo");
+            const guardado = favoritos.some((fav) => fav._id === personaje._id);
+            btnFav.textContent = guardado ? "Quitar de Favoritos" : "Guardar para Tejer";
+        });
+
+        body.append(titulo, desc, btnFav);
+        card.append(img, body);
+        fragmento.appendChild(card);
+    });
+
+    gridResultados.appendChild(fragmento);
+}
+
+// =========================================================
+// 4. EVENTOS E INICIALIZACIÓN
+// =========================================================
+formBusqueda.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const texto = inputBuscar.value.trim();
+    consultarPersonajes(texto);
+});
+
+btnTodos.addEventListener("click", () => {
+    inputBuscar.value = "";
+    consultarPersonajes();
+});
+
+btnVerFavoritos.addEventListener("click", () => {
+    if (favoritos.length === 0) {
+        gridResultados.innerHTML = "";
+        mostrarEstado("Aún no has guardado personajes en tu lista de favoritos para tejer.", "error");
+        return;
+    }
+    mostrarEstado(`Mostrando tus ${favoritos.length} personaje(s) guardados para tejer.`);
+    renderizarPersonajes(favoritos);
+});
+
+// Carga inicial al abrir la aplicación
+actualizarContadorFavoritos();
+consultarPersonajes();
+})();
+
+</script>
+</body></html>
